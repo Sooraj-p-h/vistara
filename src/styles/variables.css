@@ -31,6 +31,15 @@
   --text-on-accent: var(--vanilla-200);
   --accent-soft: rgba(40, 43, 74, 0.09);
 
+  /* Token aliases referenced by feature stylesheets */
+  --primary-color: var(--accent-primary);
+  --color-primary: var(--accent-primary);
+  --color-bg: var(--bg-surface);
+  --color-text-muted: var(--text-muted);
+  --bg-subtle: var(--bg-surface-alt);
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+
   --border-color: rgba(40, 43, 74, 0.16);
   --border-strong: rgba(40, 43, 74, 0.34);
 

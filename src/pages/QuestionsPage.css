@@ -5,7 +5,7 @@
 }
 
 .ask-question-card {
-  padding: var(--space-6);
+  padding: var(--space-4);
 }
 
 .ask-question-card h2 {
@@ -19,7 +19,14 @@
 }
 
 .question-card {
-  padding: var(--space-6);
+  padding: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .ask-question-card,
+  .question-card {
+    padding: var(--space-6);
+  }
 }
 
 .question-header {

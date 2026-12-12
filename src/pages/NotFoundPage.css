@@ -3,8 +3,14 @@
 }
 
 .not-found-card {
-  padding: var(--space-8);
+  padding: var(--space-5);
   align-items: flex-start;
+}
+
+@media (min-width: 640px) {
+  .not-found-card {
+    padding: var(--space-8);
+  }
 }
 
 .not-found-code {

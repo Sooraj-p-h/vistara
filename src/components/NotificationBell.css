@@ -7,10 +7,10 @@
 
 .navbar-notif-trigger {
   position: relative;
-  width: 36px;
-  height: 36px;
-  min-width: 36px;
-  min-height: 36px;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
   padding: 0;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(255, 255, 255, 0.24);
@@ -21,6 +21,15 @@
   justify-content: center;
   cursor: pointer;
   transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+@media (min-width: 1024px) {
+  .navbar-notif-trigger {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+  }
 }
 
 .navbar-notif-trigger:hover {
@@ -93,6 +102,7 @@
 .notif-popover {
   position: absolute;
   width: min(390px, calc(100vw - 1.5rem));
+  max-height: min(75dvh, 520px);
   background-color: var(--bg-surface-elevated);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
@@ -106,6 +116,18 @@
 .notif-popover-navbar {
   top: calc(100% + 0.55rem);
   right: 0;
+}
+
+@media (max-width: 639px) {
+  .notif-popover-navbar {
+    position: fixed;
+    top: calc(var(--header-height) + 0.5rem);
+    left: 0.75rem;
+    right: 0.75rem;
+    width: auto;
+    max-width: 420px;
+    margin-inline: auto;
+  }
 }
 
 .notif-popover-floating {
@@ -199,17 +221,18 @@
 
 .notif-request-item {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.45rem 0.55rem;
+  padding: 0.55rem 0.65rem;
   border-radius: var(--radius-md);
   background-color: var(--bg-surface-elevated);
   border: 1px solid var(--border-color);
 }
 
 .notif-request-person {
-  flex: 1;
+  flex: 1 1 170px;
   min-width: 0;
   display: flex;
   align-items: center;
@@ -250,10 +273,18 @@
 }
 
 .notif-request-actions .btn-xs {
-  padding: 0.25rem 0.55rem;
-  font-size: 0.74rem;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.78rem;
   line-height: 1.25;
-  min-height: 28px;
+  min-height: 36px;
+}
+
+@media (min-width: 1024px) {
+  .notif-request-actions .btn-xs {
+    padding: 0.25rem 0.55rem;
+    font-size: 0.74rem;
+    min-height: 28px;
+  }
 }
 
 .notif-popover-list {

@@ -6,8 +6,15 @@
 }
 
 .detail-panel {
-  padding: var(--space-5);
-  gap: var(--space-5);
+  padding: var(--space-4);
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .detail-panel {
+    padding: var(--space-6);
+    gap: var(--space-5);
+  }
 }
 
 @media (min-width: 768px) {
@@ -43,10 +50,18 @@
 
 .detail-hero-main {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
-  gap: var(--space-4);
-  flex: 1 1 300px;
+  gap: var(--space-3);
+  flex: 1 1 260px;
   min-width: 0;
+}
+
+@media (min-width: 480px) {
+  .detail-hero-main {
+    flex-wrap: nowrap;
+    gap: var(--space-4);
+  }
 }
 
 .detail-logo-img {

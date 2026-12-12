@@ -6,8 +6,15 @@
 }
 
 .profile-panel {
-  padding: var(--space-6);
-  gap: var(--space-5);
+  padding: var(--space-4);
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .profile-panel {
+    padding: var(--space-6);
+    gap: var(--space-5);
+  }
 }
 
 .profile-hero-header {
@@ -213,6 +220,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  min-width: 0;
 }
 
 .cert-item-top {
@@ -369,6 +377,7 @@
 
 .profile-cert-link-box {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
@@ -458,8 +467,10 @@
 
 .post-header-line {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: var(--space-2);
   font-size: 0.82rem;
 }
 
@@ -497,6 +508,7 @@
 .profile-post-footer,
 .post-stats-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
@@ -522,8 +534,14 @@
 
 .skill-input-row {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
   align-items: center;
+}
+
+.skill-input-row .form-input {
+  flex: 1 1 200px;
+  min-width: 0;
 }
 
 .skill-pills-display {
@@ -951,6 +969,7 @@
 
 .profile-info-value-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);

@@ -3,7 +3,13 @@
 }
 
 .auth-card {
-  padding: var(--space-6);
+  padding: var(--space-5);
+}
+
+@media (min-width: 640px) {
+  .auth-card {
+    padding: var(--space-6);
+  }
 }
 
 .auth-card .page-header {

@@ -22,6 +22,7 @@ export function MessagesPage() {
   const [roleFilter, setRoleFilter] = useState('all');
   const [draft, setDraft] = useState('');
   const [confirmClearOpen, setConfirmClearOpen] = useState(false);
+  const [mobileShowThread, setMobileShowThread] = useState(() => Boolean(searchParams.get('to')));
   const threadEndRef = useRef(null);
 
   const getThreadKeyForId = (contactId) => {
@@ -81,12 +82,19 @@ export function MessagesPage() {
   }, [activeThreadKey, messagesByThread]);
 
   useEffect(() => {
+    if (requestedContactId) {
+      setMobileShowThread(true);
+    }
+  }, [requestedContactId]);
+
+  useEffect(() => {
     if (threadEndRef.current) {
       threadEndRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
   }, [activeMessages.length, selectedContact?.id]);
 
   const handleSelectContact = (contactId) => {
+    setMobileShowThread(true);
     setSearchParams({ to: contactId });
   };
 
@@ -137,7 +145,7 @@ export function MessagesPage() {
       />
       <h1 className="sr-only">Messages</h1>
 
-      <div className="messages-shell">
+      <div className={`messages-shell ${mobileShowThread ? 'is-thread-open' : 'is-list-open'}`}>
         <aside className="messages-sidebar" aria-label="Conversations">
             <div className="messages-sidebar-head">
               <h2 className="messages-sidebar-title">Chats</h2>
@@ -232,6 +240,14 @@ export function MessagesPage() {
               <>
                 <header className="messages-chat-header">
                   <div className="messages-chat-person">
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-sm messages-back-btn"
+                      onClick={() => setMobileShowThread(false)}
+                      aria-label="Back to chats list"
+                    >
+                      &larr; Chats
+                    </button>
                     <img
                       src={selectedContact.avatar}
                       alt={`${selectedContact.name} portrait`}
@@ -240,7 +256,7 @@ export function MessagesPage() {
                       loading="lazy"
                       className="messages-contact-avatar"
                     />
-                    <div>
+                    <div className="messages-chat-person-text">
                       <h2 className="messages-chat-name">{selectedContact.name}</h2>
                       <p className="messages-chat-role">
                         {selectedContact.contactType === 'alumni'

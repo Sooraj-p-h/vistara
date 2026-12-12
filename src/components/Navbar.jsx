@@ -61,6 +61,7 @@ export function Navbar() {
 
   useEffect(() => {
     setUserMenuOpen(false);
+    setMobileOpen(false);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -84,7 +85,13 @@ export function Navbar() {
   }, [currentUser, isCommunity]);
 
   const mobileNavItems = useMemo(() => {
-    if (!currentUser || isCommunity) return [];
+    if (!currentUser) return [];
+    if (isCommunity) {
+      return [
+        { to: '/profile', label: 'Dashboard' },
+        { to: '/notifications', label: 'Notifications' },
+      ];
+    }
     return [
       ...roleNavItems,
       { to: '/notifications', label: 'Notifications' },

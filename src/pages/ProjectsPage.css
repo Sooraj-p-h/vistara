@@ -1,6 +1,12 @@
 .publish-panel {
   margin-bottom: var(--space-8);
-  padding: var(--space-6);
+  padding: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .publish-panel {
+    padding: var(--space-6);
+  }
 }
 
 .publish-panel h2 {

@@ -16,7 +16,13 @@
 }
 
 .hackathon-form-card {
-  padding: var(--space-6);
+  padding: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .hackathon-form-card {
+    padding: var(--space-6);
+  }
 }
 
 .hackathon-form-card h2 {
