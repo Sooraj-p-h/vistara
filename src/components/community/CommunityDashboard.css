@@ -4,7 +4,14 @@
   gap: var(--space-5);
 }
 
-.cdash-header-card {
+.cdash-hero-band {
+  background-color: var(--bg-hero);
+  color: var(--text-on-dark);
+  padding-block: var(--space-5);
+  border-bottom: 2px solid var(--border-strong);
+}
+
+.cdash-header-inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;

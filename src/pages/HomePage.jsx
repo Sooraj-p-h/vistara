@@ -7,6 +7,7 @@ import { AlumniPostTagPicker, PostHashtags } from '../components/AlumniPostTagPi
 import { ProjectLikeButton } from '../components/ProjectLikeButton';
 import { ProjectVideoPlayer } from '../components/ProjectVideoPlayer';
 import { ProjectAlumniSupport } from '../components/ProjectAlumniSupport';
+import { TypewriterText } from '../components/TypewriterText';
 import { useAppData } from '../context/AppDataContext';
 import { useToast } from '../hooks/useToast';
 import { UNIVERSITY_CONTACT, ALUMNI_POST_TAGS } from '../data/mockData';
@@ -335,7 +336,7 @@ export function HomePage() {
           <div className="hero-content">
             <span className="hero-eyebrow">{UNIVERSITY_CONTACT.campusName}</span>
             <h1 className="hero-title">
-              Where Campus Ambition Meets Alumni Mentorship
+              <TypewriterText text="Where Campus Ambition Meets Alumni Mentorship" />
             </h1>
             <p className="hero-subtitle">
               Discover verified alumni mentors, collaborate inside student communities, publish

@@ -152,13 +152,13 @@ export function CommunityDashboard() {
   };
 
   return (
-    <section className="page-section">
+    <>
       <PageMeta
         title={`${currentUser?.name || 'Community'} Management Dashboard`}
         description="Manage community members, announcements, events, tasks, discussions, resources, meetings, analytics, and activity logs."
       />
-      <div className="container cdash-shell">
-        <header className="cdash-header-card">
+      <header className="cdash-hero-band">
+        <div className="container cdash-header-inner">
           <div className="cdash-brand">
             <img
               src={currentUser?.avatar || '/images/project-campus-pulse.webp'}
@@ -195,7 +195,11 @@ export function CommunityDashboard() {
               {isEditingProfile ? 'Close Settings' : 'Edit Community Info'}
             </button>
           </div>
-        </header>
+        </div>
+      </header>
+
+      <section className="page-section">
+        <div className="container cdash-shell">
 
         {isEditingProfile && (
           <form className="cdash-form-card" onSubmit={handleSaveCommunityProfile}>
@@ -372,5 +376,6 @@ export function CommunityDashboard() {
         </div>
       </div>
     </section>
+    </>
   );
 }
